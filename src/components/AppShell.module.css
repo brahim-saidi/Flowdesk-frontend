@@ -1,0 +1,42 @@
+/* Shell: sidebar + main (dashboard layout) */
+.root {
+  display: flex;
+  min-height: 100vh;
+  width: 100%;
+  overflow-x: hidden;
+}
+
+.backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 95;
+  background: rgba(15, 23, 42, 0.45);
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+@media (max-width: 900px) {
+  .backdropVisible {
+    display: block;
+  }
+}
+
+.mainWrap {
+  flex: 1;
+  margin-left: var(--sidebar-width);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  width: calc(100% - var(--sidebar-width));
+  max-width: calc(100vw - var(--sidebar-width));
+}
+
+@media (max-width: 900px) {
+  .mainWrap {
+    margin-left: 0;
+    width: 100%;
+    max-width: 100vw;
+  }
+}
